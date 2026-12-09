@@ -132,7 +132,9 @@ export function BingoTicket({
                   aria-label={`Number ${num}${isDaubed ? ', marked' : ''}${
                     isCalled ? ', called' : canPickUncalled ? ', tap to call' : ''
                   }`}
-                  className={`relative flex aspect-square min-h-[48px] items-center justify-center rounded-2xl border-2 font-display text-lg font-extrabold tabular-nums transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 sm:text-xl ${
+                  className={`ds-tile relative flex aspect-square min-h-[48px] items-center justify-center border-2 font-display text-lg font-extrabold tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 sm:text-xl ${
+                    isWinningCell ? 'ds-tile-win' : isDaubed ? 'ds-tile-lit' : ''
+                  } ${
                     previewMode
                       ? 'cursor-default'
                       : 'cursor-pointer hover:brightness-105'
