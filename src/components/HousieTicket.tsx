@@ -123,7 +123,7 @@ export function HousieTicket({
                   aria-label={`Number ${cell}${isDaubed ? ', marked' : ''}${
                     isCalled ? ', called' : ''
                   }`}
-                  className={`relative flex min-h-[46px] sm:min-h-[56px] items-center justify-center rounded-xl border-2 font-display text-sm font-extrabold tabular-nums transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 sm:text-lg ${
+                  className={`ds-tile relative flex min-h-[46px] sm:min-h-[56px] items-center justify-center border-2 font-display text-sm font-extrabold tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 sm:text-lg ${isWinningCell ? 'ds-tile-win' : isDaubed ? 'ds-tile-lit' : ''} ${
                     previewMode
                       ? 'cursor-default'
                       : 'cursor-pointer hover:brightness-105'
