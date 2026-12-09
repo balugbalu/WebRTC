@@ -112,7 +112,7 @@ export function PWAInstallButton({
         <button
           type="button"
           onClick={() => setShowGuide(false)}
-          className="theme-cta mt-5 w-full min-h-[46px] rounded-2xl px-4 text-xs font-bold hover:brightness-105"
+          className="theme-cta ds-cta mt-5 w-full min-h-[46px] rounded-2xl px-4 text-xs font-bold hover:brightness-105"
         >
           Got It
         </button>
@@ -143,7 +143,7 @@ export function PWAInstallButton({
             <button
               type="button"
               onClick={handleAction}
-              className="theme-cta inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold hover:brightness-105"
+              className="theme-cta ds-cta inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold hover:brightness-105"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Add App</span>
