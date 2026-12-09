@@ -427,7 +427,7 @@ export function EntryScreen({
             }}
             className={`min-h-[44px] rounded-xl px-2 sm:px-3 text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
               activeTab === 'CREATE'
-                ? 'theme-cta'
+                ? 'theme-cta ds-cta'
                 : 'theme-text-muted hover:opacity-85'
             }`}
           >
@@ -444,7 +444,7 @@ export function EntryScreen({
             }}
             className={`min-h-[44px] rounded-xl px-2 sm:px-3 text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
               activeTab === 'JOIN'
-                ? 'theme-cta'
+                ? 'theme-cta ds-cta'
                 : 'theme-text-muted hover:opacity-85'
             }`}
           >
@@ -461,7 +461,7 @@ export function EntryScreen({
             }}
             className={`min-h-[44px] rounded-xl px-2 sm:px-3 text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
               activeTab === 'SOLO'
-                ? 'theme-cta'
+                ? 'theme-cta ds-cta'
                 : 'theme-text-muted hover:opacity-85'
             }`}
           >
@@ -1250,7 +1250,7 @@ export function EntryScreen({
         <button
           type="submit"
           disabled={isBusy}
-          className="theme-cta mt-6 flex w-full min-h-[52px] items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-base font-bold transition-all hover:brightness-105 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-65"
+          className="theme-cta ds-cta mt-6 flex w-full min-h-[52px] items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-base font-bold transition-all hover:brightness-105 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-65"
         >
           {isBusy ? (
             <>
