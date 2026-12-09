@@ -26,12 +26,15 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 26
           cache: npm
       - name: Install dependencies
         run: npm install
       - name: Build static site
         run: npm run build
+        env:
+          VITE_TURN_SERVERS: ${{ secrets.VITE_TURN_SERVERS }}
+          VITE_ICE_TRANSPORT_POLICY: ${{ vars.VITE_ICE_TRANSPORT_POLICY }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
