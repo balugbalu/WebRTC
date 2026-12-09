@@ -8,3 +8,9 @@ coverage/
 .env*
 !.env.example
 .aistudio/
+
+# ac-init: local state and generated docs
+.claude/memory/
+docs/*
+CLAUDE.md
+SKILL.md
