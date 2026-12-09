@@ -545,7 +545,7 @@ export default function App() {
                   setPendingIncomingTheme(null);
                   clearThemeParamFromUrl();
                 }}
-                className="theme-cta flex-1 min-h-[46px] inline-flex items-center justify-center gap-1.5 rounded-2xl px-4 text-xs font-bold hover:brightness-105"
+                className="theme-cta ds-cta flex-1 min-h-[46px] inline-flex items-center justify-center gap-1.5 rounded-2xl px-4 text-xs font-bold hover:brightness-105"
               >
                 <Check className="h-4 w-4" />
                 <span>Apply Theme</span>
