@@ -78,6 +78,42 @@ const PEER_CONFIG = {
   },
 };
 
+// True when the build was given a TURN relay (see docs/webrtc-connectivity.md).
+const HAS_TURN_CONFIG = Boolean(
+  (import.meta.env as { VITE_TURN_SERVERS?: string }).VITE_TURN_SERVERS?.trim()
+);
+
+function iceFailureMessage(roomId: string): string {
+  return HAS_TURN_CONFIG
+    ? `Could not connect to room ${roomId} even through the relay. The relay may be over its limit, or the Host may have closed the room. Ask the Host to tap Reconnect.`
+    : `Could not reach room ${roomId}. No relay server is set up, so a mobile network or firewall may be blocking the direct connection. Try the same Wi-Fi as the Host.`;
+}
+
+// Logs only the candidate type (relay, srflx, host, prflx), never an IP address.
+async function logSelectedCandidateType(
+  pc: RTCPeerConnection | undefined
+): Promise<void> {
+  if (!pc) return;
+  try {
+    const reports: Record<string, unknown>[] = [];
+    (await pc.getStats()).forEach((report) => {
+      reports.push(report as unknown as Record<string, unknown>);
+    });
+    const pair = reports.find(
+      (r) =>
+        r.type === 'candidate-pair' &&
+        r.state === 'succeeded' &&
+        r.nominated === true
+    );
+    const local = reports.find((r) => r.id === pair?.localCandidateId);
+    const type =
+      typeof local?.candidateType === 'string' ? local.candidateType : 'unknown';
+    console.info('[webrtc] selected candidate type:', type);
+  } catch {
+    // Stats are only for diagnostics; ignore failures.
+  }
+}
+
 export type SignalingStatus = 'connected' | 'reconnecting' | 'offline';
 
 export interface ToastItem {
@@ -1786,8 +1822,15 @@ export function usePeerRoom() {
       const timeoutTimer = setTimeout(() => {
         if (peerRef.current === peer && !hostConnRef.current?.open) {
           setSignalingStatus('offline');
+          const iceState = hostConnRef.current?.peerConnection?.iceConnectionState;
+          const iceStuck =
+            iceState === 'checking' ||
+            iceState === 'failed' ||
+            iceState === 'disconnected';
           setErrorMessage(
-            `Could not reach room ${cleanRoomId}. Make sure the Host keeps their browser open on screen, or try switching Wi-Fi / mobile data.`
+            iceStuck
+              ? iceFailureMessage(cleanRoomId)
+              : `Could not reach room ${cleanRoomId}. Make sure the Host keeps their browser open on screen, or try switching Wi-Fi / mobile data.`
           );
           setConnectionPhase('IDLE');
           destroyPeer();
@@ -1806,9 +1849,7 @@ export function usePeerRoom() {
             if (pc.iceConnectionState === 'failed' && stateRef.current === null) {
               clearTimeout(timeoutTimer);
               setSignalingStatus('offline');
-              setErrorMessage(
-                'Direct P2P connection was blocked by a Wi-Fi or mobile firewall. Ask the Host to tap Reconnect, or switch networks.'
-              );
+              setErrorMessage(iceFailureMessage(cleanRoomId));
               setConnectionPhase('IDLE');
               destroyPeer();
             }
@@ -1818,6 +1859,7 @@ export function usePeerRoom() {
         setTimeout(attachIceListener, 350);
 
         conn.on('open', () => {
+          void logSelectedCandidateType(conn.peerConnection);
           conn.send({
             type: 'JOIN_REQUEST',
             name: cleanName,
